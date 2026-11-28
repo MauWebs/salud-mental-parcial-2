@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es" class="p-theme-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <title>2do Parcial · Salud Mental | Audios</title>
+  <link rel="icon" href="./favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/InterVariable.woff2') format('woff2-variations'),
+           url('./fonts/InterVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root, .p-theme-light {
+      --p-font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --p-color-bg: #f1f1f1;
+      --p-color-bg-inverse: #1a1a1a;
+      --p-color-bg-surface: #ffffff;
+      --p-color-text: #303030;
+      --p-color-text-secondary: #616161;
+      --p-color-border: #e3e3e3;
+      --p-color-border-secondary: #ebebeb;
+      --p-shadow-card: 0 .3125rem .3125rem -0.15625rem #00000008, 0 .1875rem .1875rem -0.09375rem #00000005, 0 .125rem .125rem -0.0625rem #00000005, 0 .0625rem .0625rem -0.03125rem #00000008, 0 .03125rem .03125rem 0 #0000000a, 0 0 0 .0625rem #0000000f;
+      --p-shadow-button: 0 -0.0625rem 0 0 #b5b5b5 inset, 0 0 0 0.0625rem rgba(0,0,0,0.1) inset, 0 0.03125rem 0 0.09375rem #fff inset;
+      --p-shadow-button-hover: 0 0.0625rem 0 0 #ebebeb inset, -0.0625rem 0 0 0 #ebebeb inset, 0.0625rem 0 0 0 #ebebeb inset, 0 -0.0625rem 0 0 #ccc inset;
+      --p-shadow-button-inset: -0.0625rem 0 0.0625rem 0 rgba(26,26,26,0.122) inset, 0.0625rem 0 0.0625rem 0 rgba(26,26,26,0.122) inset, 0 0.125rem 0.0625rem 0 rgba(26,26,26,0.2) inset;
+      --p-shadow-button-primary: 0 -0.0625rem 0 0.0625rem rgba(0,0,0,0.8) inset, 0 0 0 0.0625rem #303030 inset, 0 0.03125rem 0 0.09375rem rgba(255,255,255,0.25) inset;
+      --pg-top-bar-height: 3.5rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--p-font-family-sans);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 450;
+      font-feature-settings: 'calt' 0;
+      color: var(--p-color-text);
+      background-color: #f1f1f1;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, svg, [role='button'], label {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* TopBar Negro Polaris (56px) */
+    .Polaris-TopBar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--pg-top-bar-height);
+      background-color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 460px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .s-lnv-mob__content-title {
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: linear-gradient(#303030, #303030) padding-box,
+                  linear-gradient(to bottom, #ffffff36, #ffffff17) border-box;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+      color: #e3e3e3;
+      font-size: 12px;
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor Mobile estilo Polaris-Page */
+    .Polaris-Page {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+    }
+
+    /* Header de página idéntico a Propiendo */
+    .page-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 0 12px;
+    }
+
+    .page-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .page-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .propiendo-page-title {
+      margin: 0;
+      font-family: var(--p-font-family-sans);
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.19px;
+      color: #3a3a3a;
+    }
+
+    .propiendo-page-subtitle {
+      margin: 3px 0 0 0;
+      font-family: var(--p-font-family-sans);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 500;
+      color: #777777;
+    }
+
+    .propiendo-info-btn {
+      display: flex;
+      height: 24px;
+      width: 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      border: 0;
+      padding: 0;
+      background-color: #E3E3E3;
+      color: #4A4A4A;
+      transition: background-color 120ms ease;
+    }
+    .propiendo-info-btn:hover { background-color: #D4D4D4; }
+    .propiendo-info-btn:active { background-color: #CCCCCC; }
+
+    /* Botones Polaris exactos */
+    .Polaris-Button {
+      all: unset;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--p-font-family-sans);
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 16px;
+      transition: background-color 100ms ease;
+    }
+
+    .Polaris-Button--variantSecondary {
+      background: #ffffff;
+      color: #303030;
+      box-shadow: var(--p-shadow-button);
+      padding: 6px 10px;
+      min-height: 28px;
+    }
+    .Polaris-Button--variantSecondary:hover { background: #fafafa; box-shadow: var(--p-shadow-button-hover); }
+    .Polaris-Button--variantSecondary:active { background: #f7f7f7; box-shadow: var(--p-shadow-button-inset); }
+    .Polaris-Button--variantSecondary.is-active {
+      background: #ebebeb;
+      box-shadow: var(--p-shadow-button-inset);
+      font-weight: 600;
+    }
+
+    .Polaris-Button--variantPrimary {
+      background: linear-gradient(180deg, rgba(48,48,48,0) 63.53%, rgba(255,255,255,0.15) 100%), #303030;
+      color: #ffffff;
+      box-shadow: var(--p-shadow-button-primary);
+      padding: 8px 16px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .Polaris-Button--variantPrimary:hover {
+      background: linear-gradient(180deg, rgba(48,48,48,0) 63.53%, rgba(255,255,255,0.15) 100%), #1a1a1a;
+    }
+    .Polaris-Button--variantPrimary:active { transform: translateY(1px); }
+
+    /* Barra de filtros bajo el título */
+    .filters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .filters-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Card blanca exacta de Propiendo */
+    .propiendo-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: var(--p-shadow-card);
+      overflow: hidden;
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Tipografías exactas de Propiendo */
+    .propiendo-section-title {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: #303030;
+    }
+
+    .propiendo-detail-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 450;
+      color: #303030;
+    }
+
+    .propiendo-detail-muted {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 450;
+      color: #616161;
+    }
+
+    .propiendo-kpi-label {
+      color: #303030;
+      font-size: 12.5px;
+      font-weight: 450;
+      line-height: 16px;
+      border-bottom: 2px dotted #e3e3e3;
+      padding-bottom: 1px;
+      display: inline-block;
+    }
+
+    .propiendo-kpi-value {
+      margin: 6px 0 0 0;
+      font-size: 14px;
+      line-height: 1.375;
+      font-weight: 600;
+      color: #303030;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* KPI 2 columnas */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .kpi-cell {
+      padding: 12px 16px;
+    }
+    .kpi-cell + .kpi-cell {
+      border-left: 1px solid #e3e3e3;
+    }
+
+    /* Info banner ocultable */
+    .info-notice {
+      display: none;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #303030;
+      line-height: 1.45;
+    }
+    .info-notice.open { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+
+    /* Estado badge idéntico al IndexTable de Propiendo */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 450;
+      color: #303030;
+      white-space: nowrap;
+    }
+
+    .dot-done {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #6f8f71;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-idle {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #b5b5b5;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(1turn); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+
+    /* Player Card */
+    .player-pad { padding: 16px; }
+    .player-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .player-unit {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #616161;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .player-title {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      line-height: 21px;
+      min-height: 42px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #303030;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .player-sub {
+      margin: 0;
+      font-size: 12px;
+      line-height: 17px;
+      min-height: 34px;
+      font-weight: 450;
+      color: #616161;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Scrubber minimalista */
+    .scrubber-wrap { margin-top: 14px; }
+    input[type="range"].p-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: #ebebeb;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].p-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+    input[type="range"].p-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #616161;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-play-main {
+      flex: 1;
+      max-width: 148px;
+      height: 38px;
+    }
+
+    .player-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: #f1f1f1;
+      padding: 2px;
+      border-radius: 8px;
+    }
+    .speed-btn {
+      all: unset;
+      box-sizing: border-box;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 550;
+      color: #616161;
+      border-radius: 6px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .speed-btn.active {
+      background: #ffffff;
+      color: #303030;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-weight: 600;
+    }
+
+    /* Checkbox animado exacto de Propiendo */
+    .checkbox-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: #303030;
+      position: relative;
+    }
+    .checkbox-input {
+      width: 0;
+      height: 0;
+      opacity: 0;
+      position: absolute;
+    }
+    .checkbox-span {
+      width: 16px;
+      height: 16px;
+      background-color: #ffffff;
+      border-radius: 3.5px;
+      box-shadow: inset 0 0 0 1px #b1b1b1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .checkbox-input:checked ~ .checkbox-span {
+      background-color: #1a1a1a;
+      box-shadow: none;
+    }
+    .checkbox-tick-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Puntos clave colapsables */
+    .notes-bar {
+      padding: 11px 16px;
+      border-top: 1px solid #f1f1f1;
+    }
+    .notes-trigger {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 550;
+      color: #303030;
+    }
+    .notes-content {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f7f7f7;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #4a4a4a;
+    }
+    .notes-content.open { display: block; }
+    .notes-content ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Tabla / Lista estilo IndexTable de Propiendo */
+    .table-toolbar {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #ececec;
+      padding: 0 14px;
+      background: #ffffff;
+    }
+
+    .table-head {
+      height: 34px;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-bottom: 1px solid #e4e4e4;
+      background: #f7f7f7;
+      font-size: 11.5px;
+      font-weight: 550;
+      color: #616161;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(227, 227, 227, 0.6);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background-color 80ms ease;
+    }
+    .track-row:last-child { border-bottom: none; }
+    .track-row:hover { background: #f7f7f7; }
+    .track-row.is-active { background: #f7f7f7; }
+
+    .row-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .row-title {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: #303030;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 11px;
+      color: #616161;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .row-dur {
+      font-size: 11px;
+      color: #616161;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #616161;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header negro estilo Propiendo -->
+  <header class="Polaris-TopBar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="s-lnv-mob__content-title">Salud Mental · 2do Parcial</span>
+      </div>
+      <div class="topbar-pill" id="headerCountPill">0 / 9</div>
+    </div>
+  </header>
+
+  <main class="Polaris-Page">
+    <!-- Título de página estilo Propiendo -->
+    <div class="page-header-row">
+      <div class="page-title-group">
+        <div class="page-breadcrumb">
+          <h1 class="propiendo-page-title">Audios de estudio</h1>
+          <button type="button" class="propiendo-info-btn" onclick="toggleInfo()" aria-label="Información de estudio">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M8 12a.75.75 0 0 1-.75-.75v-3.5a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-.75.75"/>
+              <path d="M7 5a1 1 0 1 1 2 0 1 1 0 0 1-2 0"/>
+              <path fill-rule="evenodd" d="M15 8a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-1.5 0a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+            </svg>
+          </button>
+        </div>
+        <p class="propiendo-page-subtitle">Cuidados de Enfermería en Salud Mental · 9 temas pausados</p>
+      </div>
+    </div>
+
+    <!-- Filtros minimalistas estilo Propiendo -->
+    <div class="filters-row">
+      <div class="filters-left">
+        <button type="button" class="Polaris-Button Polaris-Button--variantSecondary is-active" onclick="setFilter('all', this)">Todos</button>
+        <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="setFilter('pending', this)">Pendientes</button>
+        <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="setFilter('done', this)">Completados</button>
+      </div>
+      <label class="checkbox-wrap" title="Pasar al siguiente tema automáticamente">
+        <input type="checkbox" class="checkbox-input" id="autoNextChk" checked />
+        <span class="checkbox-span">
+          <svg width="11" height="11" viewBox="0 0 16 16"><path class="checkbox-tick-path" d="M1.5,5.5L3.45,8.23C3.73,8.62,4.31,8.65,4.62,8.28L10.5,1.5" transform="translate(2 2.98)"/></svg>
+        </span>
+        <span style="font-size:12px;color:#616161;">Auto-siguiente</span>
+      </label>
+    </div>
+
+    <div class="stack-gap">
+      <!-- Aviso desplegable (botón info) -->
+      <div class="propiendo-card info-notice" id="infoNotice">
+        <span>Cada audio está explicado de forma pausada e incluye preguntas de autoevaluación al final. Tu progreso se guarda solo en el celular.</span>
+        <button type="button" onclick="toggleInfo()" aria-label="Cerrar aviso" style="border:0;background:transparent;color:#616161;cursor:pointer;padding:2px;">✕</button>
+      </div>
+
+      <!-- KPI Card estilo Propiendo -->
+      <div class="propiendo-card">
+        <div class="kpi-grid">
+          <div class="kpi-cell">
+            <span class="propiendo-kpi-label">Temas completados</span>
+            <p class="propiendo-kpi-value" id="kpiDone">0 de 9</p>
+          </div>
+          <div class="kpi-cell">
+            <span class="propiendo-kpi-label">Tema actual</span>
+            <p class="propiendo-kpi-value" id="kpiTime">00:00 / --:--</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Reproductor Principal -->
+      <section class="propiendo-card" aria-label="Reproductor">
+        <div class="player-pad">
+          <div class="player-head">
+            <span class="player-unit" id="currentUnit">Unidad 1</span>
+            <span class="status-pill" id="currentStatusPill">
+              <span class="dot-idle"></span>
+              <span>Pendiente</span>
+            </span>
+          </div>
+          <h2 class="player-title" id="currentTitle">Consumo Problemático de Sustancias</h2>
+          <p class="player-sub" id="currentSub">Criterios, glosario, 5 modelos, SNC, reducción de daños y embarazo.</p>
+
+          <div class="scrubber-wrap">
+            <input type="range" class="p-range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Progreso" />
+            <div class="time-row">
+              <span id="timeCurrent">00:00</span>
+              <span id="timeTotal">--:--</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="skip(-15)">-15s</button>
+            <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="prevTrack()" aria-label="Anterior" style="width:34px;padding:0;">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4.5a.75.75 0 0 1 .75.75v9.5a.75.75 0 0 1-1.5 0v-9.5A.75.75 0 0 1 5 4.5Zm10.3.18a.75.75 0 0 1 .45.69v9.26a.75.75 0 0 1-1.2.6l-6.17-4.63a.75.75 0 0 1 0-1.2l6.17-4.63a.75.75 0 0 1 .75-.09Z"/></svg>
+            </button>
+            <button type="button" class="Polaris-Button Polaris-Button--variantPrimary btn-play-main" onclick="togglePlay()">
+              <span id="playIcon">▶</span>
+              <span id="playText">Escuchar</span>
+            </button>
+            <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="nextTrack()" aria-label="Siguiente" style="width:34px;padding:0;">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M15 4.5a.75.75 0 0 0-.75.75v9.5a.75.75 0 0 0 1.5 0v-9.5A.75.75 0 0 0 15 4.5ZM4.7 4.68a.75.75 0 0 0-.45.69v9.26a.75.75 0 0 0 1.2.6l6.17-4.63a.75.75 0 0 0 0-1.2L5.45 4.77a.75.75 0 0 0-.75-.09Z"/></svg>
+            </button>
+            <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" onclick="skip(15)">+15s</button>
+          </div>
+        </div>
+
+        <div class="player-footer">
+          <div class="speed-group" role="group" aria-label="Velocidad">
+            <button type="button" class="speed-btn" onclick="setSpeed(0.85, this)">0.85x</button>
+            <button type="button" class="speed-btn active" onclick="setSpeed(1, this)">1x</button>
+            <button type="button" class="speed-btn" onclick="setSpeed(1.15, this)">1.15x</button>
+            <button type="button" class="speed-btn" onclick="setSpeed(1.25, this)">1.25x</button>
+          </div>
+          <button type="button" class="Polaris-Button Polaris-Button--variantSecondary" id="markDoneBtn" onclick="toggleDoneCurrent()">Marcar completada</button>
+        </div>
+
+        <div class="notes-bar">
+          <button type="button" class="notes-trigger" onclick="toggleNotes()" id="notesBtn" aria-expanded="false">
+            <span>Puntos clave del tema</span>
+            <svg id="notesChevron" viewBox="0 0 20 20" width="16" height="16" fill="#616161"><path fill-rule="evenodd" d="M5.72 8.47a.75.75 0 0 1 1.06 0l3.47 3.47 3.47-3.47a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 0 1 0-1.06Z"/></svg>
+          </button>
+          <div class="notes-content" id="notesContent"></div>
+        </div>
+      </section>
+
+      <!-- Card Lista de Temas estilo IndexTable de Propiendo -->
+      <section class="propiendo-card" aria-label="Lista de temas">
+        <div class="table-toolbar">
+          <h2 class="propiendo-section-title">Temas del parcial</h2>
+          <span class="propiendo-detail-muted" id="showingCount">9 audios</span>
+        </div>
+        <div class="table-head">
+          <span>#</span>
+          <span>Tema</span>
+          <span style="text-align:right;">Estado</span>
+        </div>
+        <div id="trackList"></div>
+      </section>
+    </div>
+
+    <div class="footer-link">Cuidados de Enfermería en Salud Mental · UPSO</div>
+  </main>
+
+  <audio id="audioEl" preload="metadata"></audio>
+
+  <script>
+    const tracks = [
+      {
+        id: "u1",
+        unit: "Unidad 1",
+        title: "Consumo Problemático de Sustancias",
+        sub: "Criterios, glosario, 5 modelos, SNC y embarazo",
+        file: "./Audios_Explicados/Audio_01_Consumo_Problematico_de_Sustancias.mp3",
+        notes: [
+          "3 criterios de problema: trabajo/hogar, peligro o continuar pese al daño.",
+          "5 modelos: Ético-jurídico (delincuente/víctima), Médico (enfermo), Psicosocial (esclavo), Sociocultural (víctima), Geopolítico (mercancía).",
+          "Depresores (somnolencia, bradicardia, apnea) vs. Estimulantes (midriasis, diaforesis, taquicardia).",
+          "Reducción de daños (acompaña autonomía) vs. Abstencionismo (casi punitivo)."
+        ]
+      },
+      {
+        id: "u2a",
+        unit: "Unidad 2 · Parte 1",
+        title: "Violencia General, Género y Doméstica",
+        sub: "OMS, modelo ecológico, circuito espacial, ciclo y mitos",
+        file: "./Audios_Explicados/Audio_02_Violencia_General_Genero_y_Domestica.mp3",
+        notes: [
+          "Modelo Ecológico: Identidad, Relación, Comunitario y Social.",
+          "Circuito espacial visible (público, con registro) vs. oculto (privado, sin registro).",
+          "Victimización secundaria: culpar o desconfiar de la víctima al pedir ayuda.",
+          "Ciclo: 1) Tensión, 2) Violencia aguda (2–24 h), 3) Remordimiento."
+        ]
+      },
+      {
+        id: "u2b",
+        unit: "Unidad 2 · Parte 2",
+        title: "Violencia Infantil, Escolar y Laboral",
+        sub: "Institucional, salud, bebé zarandeado, bullying y mobbing",
+        file: "./Audios_Explicados/Audio_03_Violencia_Infantil_Escolar_Institucional_Salud_y_Laboral.mp3",
+        notes: [
+          "Maltrato prenatal: < 5 controles prenatales o consumo materno.",
+          "Bebé zarandeado (trauma craneal/retina) y Munchausen (oculta abuso con jerga médica).",
+          "Institucional: Negligencia (solo personal) vs. Abuso (incluye financiero).",
+          "Mobbing laboral: Ascendente, Horizontal y Descendente."
+        ]
+      },
+      {
+        id: "u3",
+        unit: "Unidad 3",
+        title: "Discapacidad y Retraso Mental",
+        sub: "ONU 2006 / Ley 26.378, lenguaje correcto y rangos de CI",
+        file: "./Audios_Explicados/Audio_04_Discapacidad_y_Retraso_Mental.mp3",
+        notes: [
+          "Término correcto: Persona con discapacidad (nunca inválido ni capacidades especiales).",
+          "OMS: Deficiencias + Limitaciones de actividad + Restricciones de participación.",
+          "Retraso mental: se manifiesta siempre antes de los 18 años.",
+          "CI: Profundo (<25), Grave (25–40), Moderado (40–55), Leve (55–70), Liminar (70–85)."
+        ]
+      },
+      {
+        id: "u4",
+        unit: "Unidad 4",
+        title: "Epilepsia y Estado Epiléptico",
+        sub: "Parciales (80%) vs. Generalizadas (20%), EE > 5 min y fármacos",
+        file: "./Audios_Explicados/Audio_05_Epilepsia_y_Estado_Epileptico.mp3",
+        notes: [
+          "Epilepsia = 2 o más convulsiones no provocadas (1 aislada no es epilepsia).",
+          "Parciales (80%): simples (sin pérdida de conciencia) vs. complejas (con pérdida).",
+          "Estado Epiléptico: >30 min consenso / >5 min emergencia. Inicial: Lorazepam IV; Establecido: Fenitoína IV.",
+          "Desencadenantes: >16 h despierto, alcohol, café/té, luces intensas."
+        ]
+      },
+      {
+        id: "u5",
+        unit: "Unidades 5 y 7",
+        title: "Demencia y Enfermedad de Alzheimer",
+        sub: "Olvido benigno vs. patológico, DEMENTIA, 7 estadios y TR",
+        file: "./Audios_Explicados/Audio_06_Demencia_y_Enfermedad_de_Alzheimer.mp3",
+        notes: [
+          "Olvido benigno (se queja el paciente) vs. patológico (se queja la familia).",
+          "DEMENTIA: Drogas, Emocional, Metabólico, Eye, Normotensiva, Tumores, Infección SNC, Anemia.",
+          "Demencia Vascular (escalonada) vs. Frontotemporal (más jóvenes, conductual).",
+          "Alzheimer: Inhibidores de colinesterasa + Terapia de Reminiscencia (TR)."
+        ]
+      },
+      {
+        id: "u6",
+        unit: "Unidad 6",
+        title: "Enfermedad de Parkinson",
+        sub: "Sustancia negra, clínica motora/no motora, 5 estadios y fármacos",
+        file: "./Audios_Explicados/Audio_07_Enfermedad_de_Parkinson.mp3",
+        notes: [
+          "Pérdida de neuronas de dopamina en la sustancia negra (no es demencia).",
+          "Motores: temblor en reposo, rigidez, bradicinesia, hipomimia/micrografía, festinación.",
+          "5 estadios: 1 unilateral → 2 bilateral → 3 desequilibrio → 4 incapacidad grave → 5 invalidez total.",
+          "Fármacos: Levodopa+Carbidopa, Agonistas D2, Selegilina, Amantadina, Antimuscarínicos."
+        ]
+      },
+      {
+        id: "u8",
+        unit: "Unidad 8",
+        title: "Esquizofrenia y Trastorno Esquizoafectivo",
+        sub: "Bleuler, positivos/negativos, 6 formas, antipsicóticos",
+        file: "./Audios_Explicados/Audio_08_Esquizofrenia_y_Trastorno_Esquizoafectivo.mp3",
+        notes: [
+          "Bleuler primarios: falta de asociación, ambivalencia afectiva, autismo, disociación ideoafectiva.",
+          "6 formas: Paranoide, Hebefrénica, Catatónica, Simple, Indiferenciada, Residual.",
+          "1ra gen (D2): pseudoparkinsonismo, acatisia, bradicinesia, discinesia tardía, SNM.",
+          "Esquizoafectivo ≠ Esquizofrenia: psicosis + manía o depresión; más en mujeres."
+        ]
+      },
+      {
+        id: "u9",
+        unit: "Repaso Final",
+        title: "Ping-Pong de Preguntas Casi Seguras",
+        sub: "12 preguntas clave con pausa para pensar antes de rendir",
+        file: "./Audios_Explicados/Audio_09_Repaso_Final_Preguntas_Seguras_de_Parcial.mp3",
+        notes: [
+          "Ideal para el lunes a la noche o el martes camino al parcial.",
+          "Incluye pausas reales para responder mentalmente antes de escuchar la respuesta."
+        ]
+      }
+    ];
+
+    const audio = document.getElementById('audioEl');
+    const seekBar = document.getElementById('seekBar');
+    const timeCurrent = document.getElementById('timeCurrent');
+    const timeTotal = document.getElementById('timeTotal');
+    const autoNextChk = document.getElementById('autoNextChk');
+
+    let state = JSON.parse(localStorage.getItem('propiendo_audios_v1') || '{"idx":0,"done":{},"times":{},"speed":1}');
+    let durations = {};
+    let currentFilter = 'all';
+    let isSeeking = false;
+
+    function saveState() {
+      localStorage.setItem('propiendo_audios_v1', JSON.stringify(state));
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '--:--';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function spinnerSVG() {
+      return `<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" width="12" height="12" class="animate-spin"><circle cx="8" cy="8" r="5.5" stroke="#E0E0E0" stroke-width="2"></circle><path d="M13.5 8a5.5 5.5 0 0 0-5.5-5.5" stroke="#303030" stroke-width="2" stroke-linecap="round"></path></svg>`;
+    }
+
+    function statusHTML(trackId, isCurrent) {
+      if (state.done[trackId]) {
+        return `<span class="dot-done"></span><span>Completada</span>`;
+      }
+      if (isCurrent && !audio.paused) {
+        return `${spinnerSVG()}<span>Sonando</span>`;
+      }
+      return `<span class="dot-idle"></span><span>Pendiente</span>`;
+    }
+
+    function renderKPIs() {
+      const doneCount = Object.values(state.done).filter(Boolean).length;
+      document.getElementById('headerCountPill').textContent = `${doneCount} / ${tracks.length}`;
+      document.getElementById('kpiDone').textContent = `${doneCount} de ${tracks.length}`;
+      document.getElementById('kpiTime').textContent = `${fmtTime(audio.currentTime || 0)} / ${fmtTime(audio.duration)}`;
+    }
+
+    function renderCurrentCard() {
+      const t = tracks[state.idx];
+      document.getElementById('currentUnit').textContent = t.unit;
+      document.getElementById('currentTitle').textContent = t.title;
+      document.getElementById('currentSub').textContent = t.sub;
+      document.getElementById('currentStatusPill').innerHTML = statusHTML(t.id, true);
+      document.getElementById('markDoneBtn').textContent = state.done[t.id] ? 'Quitar completada' : 'Marcar completada';
+      document.getElementById('notesContent').innerHTML = `<ul>${t.notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+      renderKPIs();
+    }
+
+    function renderList() {
+      const filtered = tracks.map((t, i) => ({ t, i })).filter(({ t }) => {
+        if (currentFilter === 'done') return !!state.done[t.id];
+        if (currentFilter === 'pending') return !state.done[t.id];
+        return true;
+      });
+      document.getElementById('showingCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'audio' : 'audios'}`;
+
+      const listEl = document.getElementById('trackList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:#616161;font-size:12.5px;">No hay temas en este filtro.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ t, i }) => {
+        const isCurrent = i === state.idx;
+        const done = !!state.done[t.id];
+        const dur = durations[t.id] ? fmtTime(durations[t.id]) : '--:--';
+        return `
+          <div class="track-row ${isCurrent ? 'is-active' : ''}" role="button" tabindex="0" onclick="selectTrack(${i}, true)">
+            <label class="checkbox-wrap" onclick="event.stopPropagation(); toggleDone(${i})">
+              <input type="checkbox" class="checkbox-input" ${done ? 'checked' : ''} aria-label="Marcar ${t.title}" />
+              <span class="checkbox-span">
+                <svg width="11" height="11" viewBox="0 0 16 16"><path class="checkbox-tick-path" d="M1.5,5.5L3.45,8.23C3.73,8.62,4.31,8.65,4.62,8.28L10.5,1.5" transform="translate(2 2.98)"/></svg>
+              </span>
+            </label>
+            <div class="row-main">
+              <span class="row-title">${i + 1}. ${t.title}</span>
+              <span class="row-sub">${t.unit} · ${t.sub}</span>
+            </div>
+            <div class="row-right">
+              <span class="status-pill">${statusHTML(t.id, isCurrent)}</span>
+              <span class="row-dur" id="dur-${t.id}">${dur}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filters-left .Polaris-Button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderList();
+    }
+
+    function loadTrack(idx, autoPlay) {
+      state.idx = idx;
+      const t = tracks[idx];
+      audio.src = t.file;
+      audio.playbackRate = state.speed || 1;
+      const savedTime = state.times[t.id] || 0;
+
+      audio.onloadedmetadata = () => {
+        durations[t.id] = audio.duration;
+        timeTotal.textContent = fmtTime(audio.duration);
+        if (savedTime > 0 && savedTime < audio.duration - 3) {
+          audio.currentTime = savedTime;
+        }
+        updateScrubber();
+        renderKPIs();
+        renderList();
+      };
+
+      saveState();
+      renderCurrentCard();
+      renderList();
+
+      if (autoPlay) audio.play().catch(() => {});
+    }
+
+    function selectTrack(idx, autoPlay) {
+      if (idx === state.idx) {
+        togglePlay();
+        return;
+      }
+      loadTrack(idx, autoPlay);
+    }
+
+    function togglePlay() {
+      if (!audio.src) loadTrack(state.idx, false);
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    }
+
+    function skip(sec) {
+      if (!isFinite(audio.duration)) return;
+      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + sec));
+      updateScrubber();
+      renderKPIs();
+    }
+
+    function prevTrack() {
+      loadTrack((state.idx - 1 + tracks.length) % tracks.length, !audio.paused);
+    }
+
+    function nextTrack() {
+      loadTrack((state.idx + 1) % tracks.length, !audio.paused);
+    }
+
+    function setSpeed(val, btn) {
+      state.speed = val;
+      audio.playbackRate = val;
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      saveState();
+    }
+
+    function toggleDone(idx) {
+      const id = tracks[idx].id;
+      state.done[id] = !state.done[id];
+      saveState();
+      renderCurrentCard();
+      renderList();
+    }
+
+    function toggleDoneCurrent() {
+      toggleDone(state.idx);
+    }
+
+    function toggleNotes() {
+      const el = document.getElementById('notesContent');
+      const open = el.classList.toggle('open');
+      document.getElementById('notesBtn').setAttribute('aria-expanded', open);
+      document.getElementById('notesChevron').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function toggleInfo() {
+      document.getElementById('infoNotice').classList.toggle('open');
+    }
+
+    function updateScrubber() {
+      if (isSeeking) return;
+      const cur = audio.currentTime || 0;
+      const dur = audio.duration || 0;
+      timeCurrent.textContent = fmtTime(cur);
+      if (dur > 0) {
+        seekBar.value = (cur / dur) * 100;
+        seekBar.style.background = `linear-gradient(to right, #303030 ${seekBar.value}%, #ebebeb ${seekBar.value}%)`;
+      } else {
+        seekBar.value = 0;
+        seekBar.style.background = '#ebebeb';
+      }
+    }
+
+    seekBar.addEventListener('input', () => {
+      isSeeking = true;
+      if (isFinite(audio.duration)) {
+        const target = (seekBar.value / 100) * audio.duration;
+        timeCurrent.textContent = fmtTime(target);
+        seekBar.style.background = `linear-gradient(to right, #303030 ${seekBar.value}%, #ebebeb ${seekBar.value}%)`;
+      }
+    });
+
+    seekBar.addEventListener('change', () => {
+      if (isFinite(audio.duration)) audio.currentTime = (seekBar.value / 100) * audio.duration;
+      isSeeking = false;
+    });
+
+    audio.addEventListener('play', () => {
+      document.getElementById('playIcon').textContent = '❚❚';
+      document.getElementById('playText').textContent = 'Pausar';
+      renderCurrentCard();
+      renderList();
+    });
+
+    audio.addEventListener('pause', () => {
+      document.getElementById('playIcon').textContent = '▶';
+      document.getElementById('playText').textContent = 'Escuchar';
+      renderCurrentCard();
+      renderList();
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      updateScrubber();
+      renderKPIs();
+      const t = tracks[state.idx];
+      if (Math.floor(audio.currentTime) % 3 === 0) {
+        state.times[t.id] = audio.currentTime;
+        saveState();
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      const t = tracks[state.idx];
+      state.done[t.id] = true;
+      state.times[t.id] = 0;
+      saveState();
+      renderCurrentCard();
+      renderList();
+      if (autoNextChk.checked && state.idx < tracks.length - 1) {
+        loadTrack(state.idx + 1, true);
+      }
+    });
+
+    tracks.forEach(t => {
+      const probe = new Audio();
+      probe.preload = 'metadata';
+      probe.src = t.file;
+      probe.onloadedmetadata = () => {
+        durations[t.id] = probe.duration;
+        const el = document.getElementById(`dur-${t.id}`);
+        if (el) el.textContent = fmtTime(probe.duration);
+      };
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(b => {
+      b.classList.toggle('active', parseFloat(b.textContent) === (state.speed || 1));
+    });
+    loadTrack(state.idx || 0, false);
+  </script>
+</body>
+</html>

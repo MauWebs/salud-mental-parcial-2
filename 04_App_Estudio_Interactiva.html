@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit de Estudio — 2do Parcial Salud Mental (UPSO)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --warn: #f59e0b;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  h1 { margin: 0 0 .25rem; font-size: 1.35rem; color: var(--accent); }
+  .sub { color: var(--muted); font-size: .9rem; }
+  nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
+  nav button {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: .5rem .9rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .9rem;
+  }
+  nav button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  main { padding: 1.25rem 1.5rem 3rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .controls { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+  select, input[type="search"], button.btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: .5rem .8rem; border-radius: 8px; font-size: .92rem;
+  }
+  button.btn { cursor: pointer; font-weight: 600; }
+  button.btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.btn.ok { background: var(--ok); color: #052e16; border-color: var(--ok); }
+  button.btn.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .stats-bar {
+    display: flex; gap: 1rem; flex-wrap: wrap; background: var(--card);
+    padding: .75rem 1rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1rem;
+    font-size: .9rem;
+  }
+  .flashcard {
+    background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+    padding: 2rem 1.5rem; min-height: 230px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    transition: transform .15s ease, border-color .2s;
+  }
+  .flashcard:hover { border-color: var(--accent); }
+  .fc-tag { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .7rem; font-weight: 700; }
+  .fc-q { font-size: 1.2rem; font-weight: 700; }
+  .fc-a { font-size: 1.04rem; color: #e2e8f0; margin-top: .5rem; }
+  .fc-hint { font-size: .82rem; color: var(--muted); margin-top: 1.2rem; }
+  .fc-actions { display: flex; gap: .6rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .quiz-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.2rem; margin-bottom: 1rem;
+  }
+  .quiz-q { font-weight: 700; font-size: 1.05rem; margin-bottom: .8rem; }
+  .opt {
+    display: block; width: 100%; text-align: left; background: var(--card2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: .65rem .9rem; margin-bottom: .45rem;
+    cursor: pointer; font-size: .95rem;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt.correct { background: rgba(34,197,94,.18); border-color: var(--ok); color: #bbf7d0; }
+  .opt.wrong { background: rgba(239,68,68,.18); border-color: var(--bad); color: #fecaca; }
+  .explain {
+    margin-top: .6rem; padding: .65rem .85rem; border-radius: 8px;
+    background: rgba(56,189,248,.1); border-left: 3px solid var(--accent); font-size: .9rem;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+  .box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem;
+  }
+  .box h3 { margin-top: 0; color: var(--accent); font-size: 1.05rem; }
+  audio { width: 100%; margin-top: .4rem; }
+  .glossary-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: .8rem 1rem; margin-bottom: .6rem;
+  }
+  .glossary-item strong { color: var(--accent); }
+  .badge { display: inline-block; padding: .12rem .45rem; border-radius: 6px; font-size: .75rem; background: var(--card2); color: var(--muted); margin-left: .4rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Kit de Estudio Interactivo — 2do Parcial Salud Mental (UPSO)</h1>
+    <div class="sub">Flashcards, Simulacro autocorregible, Audios pausados y Glosario buscable (100% offline)</div>
+    <nav>
+      <button class="active" onclick="showTab('flashcards', this)">Flashcards (42)</button>
+      <button onclick="showTab('quiz', this)">Simulacro de Parcial (30)</button>
+      <button onclick="showTab('audios', this)">Audios Pausados (9)</button>
+      <button onclick="showTab('glosario', this)">Glosario y Cifras</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- FLASHCARDS -->
+  <section id="flashcards" class="panel active">
+    <div class="controls">
+      <select id="fcFilter" onchange="resetFC()">
+        <option value="ALL">Todas las unidades</option>
+        <option value="Consumo">1. Consumo Problemático</option>
+        <option value="Violencia">2. Violencia</option>
+        <option value="Discapacidad">3. Discapacidad y RM</option>
+        <option value="Epilepsia">4. Epilepsia</option>
+        <option value="Demencia">5. Demencia y Alzheimer</option>
+        <option value="Parkinson">6. Parkinson</option>
+        <option value="Esquizofrenia">7. Esquizofrenia y Esquizoafectivo</option>
+      </select>
+      <button class="btn" onclick="togglePendingOnly()" id="btnPending">Ver solo pendientes</button>
+      <button class="btn" onclick="clearProgress()">Reiniciar progreso</button>
+    </div>
+    <div class="stats-bar" id="fcStats"></div>
+    <div class="flashcard" id="fcCard" onclick="flipCard()">
+      <div class="fc-tag" id="fcTag"></div>
+      <div class="fc-q" id="fcQuestion"></div>
+      <div class="fc-a" id="fcAnswer" style="display:none"></div>
+      <div class="fc-hint" id="fcHint">Hacé clic en la tarjeta para ver la respuesta</div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn" onclick="prevCard()">← Anterior</button>
+      <button class="btn bad" onclick="markCard(false)">Seguir repasando</button>
+      <button class="btn ok" onclick="markCard(true)">Ya la sé ✓</button>
+      <button class="btn" onclick="nextCard()">Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="panel">
+    <div class="controls">
+      <button class="btn primary" onclick="renderQuiz(false)">Reiniciar las 30 preguntas</button>
+      <button class="btn" onclick="renderQuiz(true)">Repasar solo las que erré</button>
+      <span id="quizScore" style="font-weight:700; color:var(--accent);"></span>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- AUDIOS -->
+  <section id="audios" class="panel">
+    <div class="box" style="margin-bottom:1rem; border-color:var(--accent);">
+      <h3>Cómo usar los audios pausados</h3>
+      <p style="margin:0;">Cada audio tiene ritmo pausado, explicaciones paso a paso, alertas de errores del apunte original y preguntas habladas al final para autoevaluarte. Guardá esta carpeta junto a <code>Audios_Explicados/</code> para reproducirlos directo desde acá.</p>
+    </div>
+    <div class="grid" id="audioGrid"></div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section id="glosario" class="panel">
+    <div class="controls">
+      <input type="search" id="searchGloss" placeholder="Buscar término, fármaco, cifra o síndrome..." oninput="filterGlossary()" style="flex:1; min-width:250px;">
+    </div>
+    <div id="glossaryList"></div>
+  </section>
+</main>
+
+<script>
+const flashcards = [
+  {u:"Consumo", q:"¿Cuáles son los 3 criterios que convierten al consumo de sustancias en un problema?", a:"1) Interfiere en funciones del trabajo u hogar; 2) Pone a la persona en peligro; 3) Continúa a pesar de consecuencias negativas."},
+  {u:"Consumo", q:"Diferenciá Tolerancia, Toxicidad y Abstinencia.", a:"Tolerancia: el cuerpo se acostumbra y pide más dosis para igual efecto. Toxicidad: daño orgánico (sobredosis, combinación, alergia). Abstinencia: síntomas físicos/psíquicos ante la ausencia de la sustancia."},
+  {u:"Consumo", q:"¿Cómo ve al usuario cada uno de los 5 Modelos de Consumo?", a:"Ético-jurídico: delincuente y víctima. Médico-sanitario: enfermo. Psicosocial: esclavo (foco en el sujeto). Sociocultural: víctima del entorno. Geopolítico-estructural: droga como mercancía (oferta/demanda)."},
+  {u:"Consumo", q:"Signos de Depresores vs. Estimulantes del SNC", a:"Depresores: somnolencia, reactividad lenta, bradicardia, apnea, desmayos. Estimulantes: excitación, hiperalerta, pupilas dilatadas (midriasis), diaforesis, euforia, taquicardia."},
+  {u:"Consumo", q:"Diferencia entre Modelo Abstencionista y Reducción de Daños", a:"Abstencionista (casi punitivo): suprime bruscamente la droga sin buscar el origen -> alta recaída. Reducción de daños: previene riesgos, acompaña y fortalece autonomía y autoestima."},
+  {u:"Consumo", q:"Consecuencias de Cocaína vs. Anfetaminas vs. Cannabis en el embarazo", a:"Cocaína: desprendimiento de placenta, RPM, parto prematuro, muerte perinatal. Anfetaminas: malformaciones cardíacas/neuromusculares y bajo peso. Cannabis: parto pretérmino y RCIU."},
+  {u:"Violencia", q:"¿Cuáles son los 4 niveles del Modelo Ecológico de la violencia?", a:"1) Identidad (historia biológica/personal), 2) Relación (familia/pareja/pares), 3) Comunitario (escuela/barrio/desempleo), 4) Social (normas culturales, armas)."},
+  {u:"Violencia", q:"¿Qué es el Circuito Espacial Visible vs. Oculto en violencia de género?", a:"Visible: circuito público (hospitales, comisarías) -> mujeres de bajos recursos, hay registro. Oculto: servicios privados -> clases altas, sin registro oficial."},
+  {u:"Violencia", q:"¿Qué es la Victimización Secundaria (revictimización)?", a:"Cuando la víctima pide ayuda y las instituciones o profesionales dudan de su relato o la culpabilizan por prejuicios, convirtiéndola en víctima por segunda vez."},
+  {u:"Violencia", q:"¿Cuáles son las 3 fases del Ciclo de la Violencia Doméstica?", a:"1) Acumulación de tensión (críticas/desprecios, meses o años); 2) Violencia (incidente físico agudo, 2 a 24 h); 3) Remordimiento (disculpas y promesas; con el tiempo desaparece)."},
+  {u:"Violencia", q:"Indicadores de maltrato de pareja que valora Enfermería", a:"Lesiones múltiples en distintas fases de curación, hematomas inexplicados, relato incompatible, miedo frente al agresor, pareja que nunca la deja sola, aislamiento."},
+  {u:"Violencia", q:"Maltrato infantil: Síndrome del bebé zarandeado vs. Síndrome de Munchausen", a:"Bebé zarandeado: sacudir al bebé provoca trauma craneoencefálico o desprendimiento de retina. Munchausen: progenitor somete/oculta abuso para evitar exploración, se muestra hiperinteresado y usa mucha jerga médica."},
+  {u:"Violencia", q:"¿Qué es Maltrato Prenatal?", a:"Cuando la embarazada realiza menos del mínimo de 5 controles prenatales o consume sustancias durante el embarazo."},
+  {u:"Violencia", q:"Violencia Institucional: Negligencia vs. Abuso y los 4 mecanismos de poder", a:"Negligencia: descuido pasivo (solo trabajadores). Abuso: acto activo (físico, psíquico, sexual, financiero). Mecanismos: Infantilización, Despersonalización, Deshumanización y Victimización."},
+  {u:"Violencia", q:"Clasificación del Mobbing (Violencia Laboral)", a:"Ascendente (víctima = jefe), Horizontal (pares apoyados por autoridades) y Descendente (superior jerárquico contra subordinados)."},
+  {u:"Discapacidad", q:"Terminología CORRECTA vs. INCORRECTA (ONU 2006 / Ley 26.378)", a:"Correcto: 'Persona con discapacidad' o 'que vive con una condición de discapacidad'. Incorrecto: discapacitado, inválido, minusválido, enfermito, capacidades especiales, personas normales."},
+  {u:"Discapacidad", q:"Las 3 dimensiones de la Discapacidad según la OMS", a:"1) Deficiencias (estructura/función corporal), 2) Limitaciones de la actividad (ejecutar tareas), 3) Restricciones de la participación (situaciones vitales)."},
+  {u:"Discapacidad", q:"Clasificación del Retraso Mental por Coeficiente Intelectual (CI)", a:"Profundo (<25), Grave (25-40), Moderado (40-55), Leve (55-70), Oligofrenia Liminar (70-85). Se manifiesta siempre antes de los 18 años."},
+  {u:"Epilepsia", q:"¿Cuál es la diferencia entre Convulsión y Epilepsia?", a:"La convulsión es la manifestación clínica; una sola no es epilepsia. Epilepsia requiere 2 o más convulsiones no provocadas por descarga eléctrica cerebral anómala."},
+  {u:"Epilepsia", q:"Crisis Parciales (80%): Simples vs. Complejas", a:"Simples: una zona cerebral SIN pérdida de conciencia (temblores <1 seg). Complejas: CON disminución del nivel de conciencia."},
+  {u:"Epilepsia", q:"Crisis Generalizadas (20%): No convulsivas vs. Convulsivas", a:"No convulsivas: Ausencias (mirada fija en niños) y Atónicas (pérdida de tono y caída). Convulsivas: Tónico-clónicas, Tónicas, Clónicas y Mioclónicas."},
+  {u:"Epilepsia", q:"¿Qué es el Estado Epiléptico (EE) y cuál es el tiempo de emergencia?", a:"Crisis >30 min (consenso) o múltiples sin recuperar conciencia. En la práctica, >5 min ya requiere tratamiento de emergencia (EE establecido en niños)."},
+  {u:"Epilepsia", q:"Fármacos del Estado Epiléptico: Inicial, Establecido y Refractario", a:"Inicial: Lorazepam IV (alt. Diazepam, Midazolam). Establecido: Fenitoína IV (alt. Ácido Valproico IV). Refractario: UCI con anestesia. (Antes: ABC + 2 vías + glucemia + Tiamina 100 mg IV en alcohólicos/desnutridos)."},
+  {u:"Epilepsia", q:"¿Qué es la Epilepsia Refractaria y cuáles son los desencadenantes de crisis?", a:"Refractaria: falta de respuesta a ≥2 antiepilépticos bien indicados y tolerados. Desencadenantes: >16 h despierto, alcohol, café/té, ejercicio excesivo, luces intensas sin protección."},
+  {u:"Demencia", q:"Olvido Benigno vs. Olvido Patológico", a:"Benigno: datos poco relevantes, se queja el paciente, recuerda luego, consciente/disculpa. Patológico: datos importantes recientes, se queja la familia, no recuerda luego, minimiza."},
+  {u:"Demencia", q:"Nemotecnia D-E-M-E-N-T-I-A (Causas reversibles de demencia)", a:"Drogas, Emocional (depresión), Metabólico, Eye, Normotensiva (hidrocefalia), Tumores, Infección del SNC, Anemia."},
+  {u:"Demencia", q:"Demencia Vascular vs. Demencia Frontotemporal (DFT)", a:"Vascular: deterioro escalonado tras ACV. DFT: inicio más joven, lento e insidioso, debuta con trastornos conductuales (desinhibición, lenguaje procaz, hurtos)."},
+  {u:"Demencia", q:"¿Qué es la Reserva Cerebral y qué es la Terapia de Reminiscencia (TR) en Alzheimer?", a:"Reserva cerebral: escolaridad y hábitos retrasan la aparición clínica. TR: evocar sistemáticamente recuerdos pasados para reforzar identidad, autoestima y autonomía."},
+  {u:"Demencia", q:"Diferenciá los Estadios 4, 5, 6 y 7 de la Enfermedad de Alzheimer", a:"4 (Fase 1): desorientación temporal, pierde memoria reciente. 5 (Fase 2): espacio-temporal, afecta memoria remota. 6 (Fase 3 grave): no reconoce familia, incontinencia doble. 7 (Terminal): inmovilidad, mutismo, disfagia grave."},
+  {u:"Demencia", q:"Tratamiento farmacológico del Alzheimer y medidas de seguridad", a:"Inhibidores de la colinesterasa (aumentan comunicación de acetilcolina) + antipsicóticos si trastornos conductuales. Seguridad: retirar objetos peligrosos y cerrar llaves de gas."},
+  {u:"Parkinson", q:"¿Cuál es la causa fisiopatológica del Parkinson?", a:"Pérdida progresiva de neuronas productoras de dopamina en la sustancia negra del cerebro (no es una demencia)."},
+  {u:"Parkinson", q:"Síntomas motores clave del Parkinson", a:"Temblor lento/rítmico en reposo, rigidez muscular, bradicinesia, hipomimia (facies de máscara) + micrografía, postura encorvada, festinación y bloqueos ('pies pegados')."},
+  {u:"Parkinson", q:"Los 5 Estadios del Parkinson", a:"1: unilateral. 2: bilateral sin desequilibrio. 3: inestabilidad postural, aún independiente. 4: incapacidad grave, aún camina sin ayuda. 5: invalidez total/cama, estado caquéctico."},
+  {u:"Parkinson", q:"Los 5 grupos farmacológicos del Parkinson", a:"1) Levodopa+Carbidopa (fundamental); 2) Agonistas D2 (Bromocriptina, Pramipexol, Cabergolina, Pergolida); 3) IMAO-B (Selegilina); 4) Amantadina; 5) Antimuscarínicos (contraindicados en glaucoma, HBP, obstrucción intestinal)."},
+  {u:"Esquizofrenia", q:"Las 2 Teorías etiológicas de la Esquizofrenia", a:"1) Bioquímica: hiperfunción dopaminérgica cerebral. 2) Psicológica: factor desencadenante que origina destrucción psíquica."},
+  {u:"Esquizofrenia", q:"Los 4 síntomas primarios de Bleuler vs. síntomas secundarios", a:"Primarios: falta de asociación del pensamiento, ambivalencia afectiva, autismo, disociación ideoafectiva. Secundarios: alucinaciones, delirios, ideas autorreferenciales, automatismo."},
+  {u:"Esquizofrenia", q:"Síntomas Positivos vs. Negativos en Esquizofrenia", a:"Positivos (anormales que aparecen): alucinaciones, delirios, eco/difusión del pensamiento. Negativos (lo que se pierde): abulia, apatía, aplanamiento afectivo, aislamiento, descuido personal."},
+  {u:"Esquizofrenia", q:"Diferenciá las 6 formas clínicas de Esquizofrenia", a:"Paranoide (delirios/alucinaciones sin alterar lenguaje), Desorganizada/Hebefrénica (juvenil, incoherente), Catatónica (mutismo, negativismo, ecolalia, ecopraxia), Simple (aislamiento/empobrecimiento), Indiferenciada, Residual (defecto)."},
+  {u:"Esquizofrenia", q:"Efectos colaterales de los Antipsicóticos de 1ra generación (bloquean D2)", a:"Pseudoparkinsonismo, Acatisia (intranquilidad severa), Bradicinesia, Discinesia tardía (movimientos orofaciales) y Síndrome neuroléptico maligno."},
+  {u:"Esquizofrenia", q:"Ventajas y fármacos de los Antipsicóticos de 2da generación", a:"Olanzapina, Clozapina, Risperidona, Quetiapina, Ziprasidona. Bloquean dopamina (más débil D2), serotonina y acetilcolina -> menos efectos motores y mejoran síntomas negativos y cognición."},
+  {u:"Esquizofrenia", q:"¿Cuál es el antipsicótico ideal y cuánto tarda el efecto terapéutico?", a:"Tarda 4–6 semanas (80% recae sin tratamiento). Ideal: controla rápido síntomas positivos, negativos y afectivos, sin efectos secundarios, 1 toma diaria y previene recaídas."},
+  {u:"Esquizofrenia", q:"Trastorno Esquizoafectivo: diferencia con esquizofrenia y 3 tipos", a:"Es una enfermedad distinta: combina síntomas psicóticos + afectivos de forma ininterrumpida. Tipos: Maníaco, Depresivo y Mixto. Más frecuente en mujeres (tipo depresivo)."}
+];
+
+const quizData = [
+  {q:"1. ¿Cuándo el consumo de una sustancia se considera problemático según el apunte?", opts:["Solo cuando la sustancia es ilícita","Cuando interfiere en trabajo/hogar, pone en peligro a la persona o continúa pese a consecuencias negativas","Únicamente cuando existe síndrome de abstinencia físico","Cuando se consume más de una vez al mes"], ans:1, exp:"Pág. 5: Los 3 criterios son interferir en trabajo/hogar, poner en peligro o continuar pese a consecuencias negativas."},
+  {q:"2. Un joven consumió marihuana 2 veces en su vida hace 2 años y no volvió a hacerlo. Es un consumidor:", opts:["Ocasional","Habitual","Experimental","Intensivo"], ans:2, exp:"Pág. 13: Experimental = 1 a 3 veces en la vida y ≥1 año sin volver a hacerlo."},
+  {q:"3. El modelo que corre el foco de la sustancia, lo pone en el sujeto y lo considera 'esclavo' de su vínculo con la droga es:", opts:["Ético-jurídico","Médico-sanitario","Psicosocial","Geopolítico-estructural"], ans:2, exp:"Pág. 8–10: El modelo Psicosocial corre el foco al sujeto y su malestar psíquico."},
+  {q:"4. Paciente en guardia con excitación, pupilas dilatadas, diaforesis, euforia y taquicardia. Probablemente consumió:", opts:["Depresor del SNC (benzodiacepina)","Estimulante del SNC (cocaína/metanfetamina)","Solvente (Poxiran)","Opioide (morfina)"], ans:1, exp:"Pág. 12: Los estimulantes producen midriasis, diaforesis, euforia, excitación y taquicardia."},
+  {q:"5. ¿Qué complicación obstétrica se asocia específicamente a la cocaína en el embarazo?", opts:["Solo retraso del crecimiento sin riesgo placentario","Desprendimiento de placenta, RPM, parto prematuro y muerte perinatal","Exclusivamente malformaciones cardíacas","Ninguna si se deja en el 3er trimestre"], ans:1, exp:"Pág. 14: La cocaína causa desprendimiento de placenta, RPM, parto prematuro y muerte perinatal."},
+  {q:"6. En el tratamiento del consumo problemático, el modelo que trabaja autonomía, confianza y acompañamiento evitando suprimir punitivamente es:", opts:["Modelo abstencionista","Modelo ético-jurídico","Modelo de reducción de daños","Lógica punitiva"], ans:2, exp:"Pág. 14: Reducción de daños acompaña y fortalece autonomía/autoestima para prevenir recaídas."},
+  {q:"7. ¿Cuál es el cuarto nivel del Modelo Ecológico de la violencia?", opts:["Identidad","Relación","Comunitario","Social"], ans:3, exp:"Pág. 16: 1° Identidad, 2° Relación, 3° Comunitario, 4° Social."},
+  {q:"8. Una mujer de clase alta acude a una clínica privada por lesiones de pareja sin registro oficial. Pertenece al:", opts:["Circuito espacial visible","Circuito espacial oculto","Ciclo de remordimiento","Testigo mudo"], ans:1, exp:"Pág. 18: Circuito espacial oculto = servicios privados sin registro oficial."},
+  {q:"9. Cuando el personal duda del relato de una mujer golpeada y la culpabiliza, incurre en:", opts:["Prevención secundaria","Circuito espacial visible","Victimización secundaria (revictimización)","Abuso financiero"], ans:2, exp:"Pág. 18: Victimización secundaria = convertirla en víctima por segunda vez mediante prejuicios y culpa."},
+  {q:"10. En el Ciclo de la Violencia Doméstica, la fase de disculpas, promesas y gestos agradables se llama:", opts:["Acumulación de tensión","Violencia aguda","Remordimiento","Deshumanización"], ans:2, exp:"Pág. 22: Fase 3 = Remordimiento (que desaparece con el tiempo)."},
+  {q:"11. ¿Qué afirmación es VERDADERA sobre la violencia doméstica?", opts:["El alcohol es la causa directa que hace que una persona maltrate","En parejas homosexuales existe el mismo nivel de violencia que en heterosexuales, pero denuncian menos por el estigma","El desempleo es la causa principal del maltrato","Las víctimas disfrutan los golpes"], ans:1, exp:"Pág. 20 y 75–76: El alcohol no causa la violencia (la agrava) y en parejas homosexuales hay igual nivel pero menor denuncia por estigma."},
+  {q:"12. Se considera maltrato prenatal cuando:", opts:["La embarazada no cumple el mínimo de 5 controles o consume sustancias","El bebé nace con bajo peso genético","La madre es menor de 18 años","Solo si hay golpes"], ans:0, exp:"Pág. 22: Menos de 5 controles prenatales o mamá que consume."},
+  {q:"13. Progenitor que somete a su hijo o evita exploraciones para ocultar abuso, mostrándose hiperinteresado con mucha jerga médica:", opts:["Síndrome del bebé zarandeado","Síndrome de Munchausen","Abandono educacional","Ciberbullying"], ans:1, exp:"Pág. 23: Síndrome de Munchausen."},
+  {q:"14. En un geriátrico tratan a los ancianos como niños irresponsables y dan servicios genéricos sin atender necesidades individuales:", opts:["Abuso financiero y negligencia","Infantilización y despersonalización","Mobbing ascendente","Negativismo"], ans:1, exp:"Pág. 25: Infantilización (tratar como niño) y despersonalización (servicios generales que desatienden necesidades particulares)."},
+  {q:"15. En el mobbing, cuando un superior jerárquico acosa sistemáticamente a sus subordinados se llama:", opts:["Ascendente","Horizontal","Descendente","Institucional"], ans:2, exp:"Pág. 28: Descendente = victimario en la cima jerárquica por encima de sus víctimas."},
+  {q:"16. Según la Ley 26.378 (Convención ONU), la forma CORRECTA de denominar a la persona es:", opts:["Persona con capacidades diferentes","Discapacitado o inválido","Persona con discapacidad","Enfermito funcional"], ans:2, exp:"Pág. 30–31: Persona con discapacidad (o que vive con una condición de discapacidad)."},
+  {q:"17. Un paciente tiene un Coeficiente Intelectual (CI) de 48. Según el apunte, corresponde a Retraso Mental:", opts:["Profundo","Grave","Moderado","Leve"], ans:2, exp:"Pág. 35: Moderado = CI entre 40 y 55."},
+  {q:"18. ¿Qué afirmación sobre Epilepsia es CORRECTA?", opts:["Una sola convulsión ya es epilepsia","Las crisis generalizadas son el 80%","Las crisis parciales simples cursan SIN disminución del nivel de conciencia","Las ausencias son exclusivas de ancianos"], ans:2, exp:"Pág. 37: Parciales = 80%; parciales simples = sin disminución de conciencia."},
+  {q:"19. En Estado Epiléptico, el fármaco de 1ra línea en EE Inicial y en EE Establecido son respectivamente:", opts:["Fenitoína IV / Lorazepam IV","Lorazepam IV / Fenitoína IV","Anestesia UCI / Carbamazepina","Etosuximida / Pregabalina"], ans:1, exp:"Pág. 42: EE Inicial = Lorazepam IV; EE Establecido = Fenitoína IV."},
+  {q:"20. Desde el punto de vista práctico, ¿a partir de cuántos minutos una crisis precisa tratamiento de emergencia?", opts:["Más de 5 minutos","Más de 30 minutos únicamente","Más de 60 minutos","Menos de 1 minuto"], ans:0, exp:"Pág. 40: Consenso >30 min; práctico >5 min precisa tratamiento de emergencia."},
+  {q:"21. Factor desencadenante de crisis epiléptica que Enfermería debe educar a evitar:", opts:["Dormir 8 horas","Permanecer despierto más de 16 horas, alcohol y luces intensas sin protección","Tomar medicación a horario","Dieta saludable"], ans:1, exp:"Pág. 43: >16 h despierto, alcohol, café/té, ejercicio excesivo, luces intensas."},
+  {q:"22. Adulto mayor que se queja él mismo de olvidar nombres/fechas poco relevantes, pero recuerda la experiencia y luego evoca el dato:", opts:["Olvido patológico","Demencia frontotemporal","Olvido benigno","Estadio 5 de Alzheimer"], ans:2, exp:"Pág. 44: Olvido benigno."},
+  {q:"23. En la nemotecnia DEMENTIA de causas potencialmente reversibles de demencia, la 'N' significa:", opts:["Neurosífilis","Normotensiva (hidrocefalia)","Neoplasia","Neuropatía"], ans:1, exp:"Pág. 46: D-E-M-E-N-T-I-A -> N = Normotensiva."},
+  {q:"24. ¿Qué demencia cursa con deterioro ESCALONADO ligado a episodios cerebrovasculares?", opts:["Alzheimer","Frontotemporal","Vascular","Parkinson"], ans:2, exp:"Pág. 46: Demencia Vascular = deterioro escalonado a intervalos."},
+  {q:"25. En el Alzheimer, el Estadio 6 (Fase 3 grave) se caracteriza por:", opts:["Normalidad total","Solo quejas leves","No recordar familiares, pérdida verbal, dependencia total e incontinencia urinaria y fecal","Inmovilidad total y mutismo terminal (Estadio 7)"], ans:2, exp:"Pág. 55: Estadio 6 = no reconoce familiares, incontinencia doble; Estadio 7 = inmovilidad, mutismo y disfagia terminal."},
+  {q:"26. Fármacos utilizados en Alzheimer para favorecer la comunicación de la acetilcolina:", opts:["Antimuscarínicos","Inhibidores de la colinesterasa","IMAO-B","Levodopa + Carbidopa"], ans:1, exp:"Pág. 55: Inhibidores de la colinesterasa."},
+  {q:"27. En Parkinson, fármaco fundamental y grupo contraindicado en glaucoma e hipertrofia prostática:", opts:["Selegilina / Levodopa","Levodopa + Carbidopa / Antimuscarínicos (anticolinérgicos)","Amantadina / Pramipexol","Olanzapina / Carbidopa"], ans:1, exp:"Pág. 52 y 85–86: Levodopa+Carbidopa es el tratamiento fundamental; Antimuscarínicos están contraindicados en glaucoma, HBP y obstrucción intestinal."},
+  {q:"28. ¿Cuál es un síntoma NEGATIVO de la esquizofrenia?", opts:["Voces alucinatorias","Difusión del pensamiento","Abulia, aplanamiento afectivo y retraimiento social","Delirios de persecución"], ans:2, exp:"Pág. 61: Abulia (pérdida de voluntad), aplanamiento afectivo y retraimiento son negativos."},
+  {q:"29. Paciente con alteraciones psicomotoras: mutismo, negativismo extremo y ecopraxia. Corresponde a Esquizofrenia:", opts:["Paranoide","Hebefrénica","Catatónica","Residual"], ans:2, exp:"Pág. 63: Catatónica (≥2 manifestaciones: mutismo, negativismo, ecolalia, ecopraxia, muecas)."},
+  {q:"30. Sobre antipsicóticos y Trastorno Esquizoafectivo, es CORRECTO:", opts:["1ra gen no produce acatisia ni discinesia tardía","Esquizoafectivo y esquizofrenia son exactamente la misma enfermedad","2da gen (Olanzapina, Clozapina, Risperidona) mejoran más los síntomas negativos con menos efectos motores","El esquizoafectivo afecta más a hombres"], ans:2, exp:"Pág. 65 y 69–70: 2da gen tiene mayor eficacia en síntomas negativos y menos efectos extrapiramidales; esquizoafectivo es distinto y predomina en mujeres."}
+];
+
+const audios = [
+  {t:"Audio 1: Consumo Problemático de Sustancias", f:"Audios_Explicados/Audio_01_Consumo_Problematico_de_Sustancias.mp3", d:"Criterios, glosario, 5 modelos, depresores vs. estimulantes, reducción de daños y embarazo."},
+  {t:"Audio 2: Violencia (General, Género y Doméstica)", f:"Audios_Explicados/Audio_02_Violencia_General_Genero_y_Domestica.mp3", d:"OMS, roles, modelo ecológico, circuito espacial, victimización secundaria, ciclo y mitos."},
+  {t:"Audio 3: Violencia Infantil, Escolar, Institucional, Salud y Laboral", f:"Audios_Explicados/Audio_03_Violencia_Infantil_Escolar_Institucional_Salud_y_Laboral.mp3", d:"Bebé zarandeado, Munchausen, bullying, geriátricos, violencia sanitaria y mobbing."},
+  {t:"Audio 4: Discapacidad y Retraso Mental", f:"Audios_Explicados/Audio_04_Discapacidad_y_Retraso_Mental.mp3", d:"Enfoque de derechos ONU/Ley 26.378, lenguaje correcto, tipos y clasificación por CI."},
+  {t:"Audio 5: Epilepsia y Estado Epiléptico", f:"Audios_Explicados/Audio_05_Epilepsia_y_Estado_Epileptico.mp3", d:"Parciales vs. generalizadas, SUDEP, manejo de urgencia (>5 min), fármacos y cuidados."},
+  {t:"Audio 6: Demencia y Enfermedad de Alzheimer", f:"Audios_Explicados/Audio_06_Demencia_y_Enfermedad_de_Alzheimer.mp3", d:"Olvido benigno vs. patológico, DEMENTIA, vascular/DFT, 7 estadios y Reminiscencia."},
+  {t:"Audio 7: Enfermedad de Parkinson", f:"Audios_Explicados/Audio_07_Enfermedad_de_Parkinson.mp3", d:"Sustancia negra, clínica motora/no motora, 5 estadios, 5 grupos farmacológicos y enfermería."},
+  {t:"Audio 8: Esquizofrenia y Trastorno Esquizoafectivo", f:"Audios_Explicados/Audio_08_Esquizofrenia_y_Trastorno_Esquizoafectivo.mp3", d:"Bleuler, positivos/negativos, 6 formas clínicas, antipsicóticos 1ra vs. 2da gen y esquizoafectivo."},
+  {t:"Audio 9: Repaso Final — Preguntas Casi Seguras de Parcial", f:"Audios_Explicados/Audio_09_Repaso_Final_Preguntas_Seguras_de_Parcial.mp3", d:"Ping-pong oral con pausas para responder y fijar todo antes de rendir el martes."}
+];
+
+const glossary = [
+  ["Abulia","Pérdida de la voluntad (síntoma negativo clásico de la esquizofrenia).","Esquizofrenia"],
+  ["Acatisia","Intranquilidad motora severa producida como efecto extrapiramidal de antipsicóticos de 1ra generación.","Fármacos"],
+  ["Bebé zarandeado","Sacudir al bebé al llorar -> traumatismo craneoencefálico o desprendimiento de retina.","Violencia infantil"],
+  ["Bleuler (4 primarios)","Falta de asociación del pensamiento, ambivalencia afectiva, autismo y disociación ideoafectiva.","Esquizofrenia"],
+  ["Bradicinesia","Lentitud marcada de movimientos voluntarios y automáticos (Parkinson y 1ra gen antipsicóticos).","Parkinson"],
+  ["Bradifrenia","Enlentecimiento de las funciones psíquicas en el Parkinson.","Parkinson"],
+  ["Circuito espacial oculto","Servicios privados usados por víctimas de clase alta -> sin registro oficial.","Violencia género"],
+  ["Circuito espacial visible","Hospitales, comisarías, casas transitorias usados por clase baja -> con registro.","Violencia género"],
+  ["DEMENTIA (Nemotecnia)","Drogas, Emocional, Metabólico, Eye, Normotensiva, Tumores, Infección SNC, Anemia (causas reversibles).","Demencia"],
+  ["Demencia Frontotemporal","Afecta más jóvenes; inicio lento con cambios marcados de personalidad/conducta (lenguaje procaz, hurtos).","Demencia"],
+  ["Demencia Vascular","Deterioro escalonado a intervalos asociado a ACV trombótico, hemorrágico o isquémico.","Demencia"],
+  ["Discinesia tardía","Movimientos coreoatetósicos orofaciales por antipsicóticos de 1ra generación.","Fármacos"],
+  ["Ecolalia / Ecopraxia","Repetición de palabras / movimientos en esquizofrenia catatónica (en el apunte figura 'ecoloria').","Esquizofrenia"],
+  ["Epilepsia refractaria","Falta de control sostenido tras 2 o más antiepilépticos correctamente indicados y tolerados.","Epilepsia"],
+  ["Estado Epiléptico (EE)","Crisis >30 min (consenso) o >5 min (emergencia práctica). Inicial: Lorazepam IV; Establecido: Fenitoína IV; Refractario: UCI.","Epilepsia"],
+  ["Festinación","Pasos rápidos y cortos con dificultad para detenerse en la marcha parkinsoniana.","Parkinson"],
+  ["Hipomimia (facies de máscara)","Falta de expresión facial por rigidez en el Parkinson, acompañada de micrografía.","Parkinson"],
+  ["Inhibidores de colinesterasa","Fármacos para Alzheimer que favorecen la comunicación de acetilcolina en el cerebro.","Alzheimer"],
+  ["Levodopa + Carbidopa","Tratamiento farmacológico fundamental del Parkinson (precursor de dopamina); mejora rápido bradicinesia.","Parkinson"],
+  ["Mobbing","Psicoterrorismo laboral sistemático: Ascendente (víctima superior), Horizontal (pares+jefes), Descendente (jefe a subordinado).","Violencia laboral"],
+  ["Munchausen (Síndrome de)","Progenitor que somete/oculta abuso mostrando hiperinterés y mucha terminología médica.","Violencia infantil"],
+  ["Oligofrenia Liminar","Retraso mental con Coeficiente Intelectual entre 70 y 85.","Discapacidad"],
+  ["Reducción de daños","Abordaje de adicciones que acompaña, trabaja autonomía y evita recaídas sin condena punitiva.","Consumo"],
+  ["Reserva cerebral","Escolaridad y hábitos que retrasan la manifestación clínica de la demencia en el Alzheimer.","Alzheimer"],
+  ["SUDEP","Muerte súbita inesperada en epilepsia (mayor riesgo en crisis tónico-clónicas no controladas).","Epilepsia"],
+  ["Terapia de Reminiscencia (TR)","Evocar recuerdos antiguos del pasado personal para reforzar identidad y autoestima en Alzheimer.","Alzheimer"],
+  ["Vejismo","Imagen social negativa hacia la vejez ('no sirve para nada, es un estorbo').","Institucional"],
+  ["Victimización secundaria","Cuando al pedir ayuda, la institución culpa o desconfía de la víctima, revictimizándola.","Violencia género"],
+  ["Wandering (vagabundeo)","Deambulación constante o nocturna y fugas en pacientes con demencia.","Demencia"]
+];
+
+let fcState = JSON.parse(localStorage.getItem('sm_fc_state') || '{}');
+let wrongQuiz = JSON.parse(localStorage.getItem('sm_wrong_quiz') || '[]');
+let filteredFC = [...flashcards];
+let fcIdx = 0;
+let pendingOnly = false;
+
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function resetFC() {
+  const f = document.getElementById('fcFilter').value;
+  filteredFC = flashcards.filter((c, i) => {
+    const okU = (f === 'ALL' || c.u === f);
+    const okP = (!pendingOnly || fcState[i] !== true);
+    return okU && okP;
+  });
+  fcIdx = 0;
+  renderFC();
+}
+
+function togglePendingOnly() {
+  pendingOnly = !pendingOnly;
+  document.getElementById('btnPending').classList.toggle('primary', pendingOnly);
+  resetFC();
+}
+
+function clearProgress() {
+  fcState = {};
+  localStorage.removeItem('sm_fc_state');
+  resetFC();
+}
+
+function renderFC() {
+  const learned = Object.values(fcState).filter(v => v === true).length;
+  document.getElementById('fcStats').innerHTML =
+    `<span><strong>Mostrando:</strong> ${filteredFC.length} tarjetas</span>` +
+    `<span><strong>Dominadas:</strong> ${learned} / ${flashcards.length}</span>` +
+    `<span><strong>Posición:</strong> ${filteredFC.length ? fcIdx + 1 : 0} / ${filteredFC.length}</span>`;
+  const card = filteredFC[fcIdx];
+  const ansEl = document.getElementById('fcAnswer');
+  const hintEl = document.getElementById('fcHint');
+  ansEl.style.display = 'none';
+  hintEl.style.display = 'block';
+  if (!card) {
+    document.getElementById('fcTag').textContent = '¡LISTO!';
+    document.getElementById('fcQuestion').textContent = 'No quedan tarjetas pendientes en este filtro.';
+    ansEl.textContent = '';
+    return;
+  }
+  const origIdx = flashcards.indexOf(card);
+  const status = fcState[origIdx] === true ? ' ✓ (Dominada)' : (fcState[origIdx] === false ? ' ↻ (Repasar)' : '');
+  document.getElementById('fcTag').textContent = card.u + status;
+  document.getElementById('fcQuestion').textContent = card.q;
+  ansEl.textContent = card.a;
+}
+
+function flipCard() {
+  if (!filteredFC.length) return;
+  const ans = document.getElementById('fcAnswer');
+  const hint = document.getElementById('fcHint');
+  const show = ans.style.display === 'none';
+  ans.style.display = show ? 'block' : 'none';
+  hint.style.display = show ? 'none' : 'block';
+}
+
+function markCard(ok) {
+  if (!filteredFC.length) return;
+  const origIdx = flashcards.indexOf(filteredFC[fcIdx]);
+  fcState[origIdx] = ok;
+  localStorage.setItem('sm_fc_state', JSON.stringify(fcState));
+  nextCard();
+}
+
+function nextCard() {
+  if (!filteredFC.length) return;
+  fcIdx = (fcIdx + 1) % filteredFC.length;
+  renderFC();
+}
+
+function prevCard() {
+  if (!filteredFC.length) return;
+  fcIdx = (fcIdx - 1 + filteredFC.length) % filteredFC.length;
+  renderFC();
+}
+
+let answered = {};
+function renderQuiz(onlyWrong) {
+  answered = {};
+  const list = onlyWrong && wrongQuiz.length ? quizData.filter((_, i) => wrongQuiz.includes(i)) : quizData;
+  const cont = document.getElementById('quizContainer');
+  cont.innerHTML = '';
+  if (!list.length) {
+    cont.innerHTML = '<div class="box">No tenés errores guardados todavía. ¡Hacé el simulacro completo!</div>';
+    return;
+  }
+  list.forEach((item) => {
+    const realIdx = quizData.indexOf(item);
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `<div class="quiz-q">${item.q}</div>` +
+      item.opts.map((o, oi) => `<button class="opt" onclick="answerQ(${realIdx}, ${oi}, this)">${o}</button>`).join('') +
+      `<div class="explain" id="exp-${realIdx}" style="display:none">${item.exp}</div>`;
+    cont.appendChild(div);
+  });
+  updateScore(list.length);
+}
+
+function answerQ(qIdx, oIdx, btn) {
+  if (answered[qIdx] !== undefined) return;
+  const item = quizData[qIdx];
+  const card = btn.parentElement;
+  const btns = card.querySelectorAll('.opt');
+  const ok = oIdx === item.ans;
+  answered[qIdx] = ok;
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add('correct');
+    else if (i === oIdx && !ok) b.classList.add('wrong');
+  });
+  document.getElementById(`exp-${qIdx}`).style.display = 'block';
+  if (!ok && !wrongQuiz.includes(qIdx)) wrongQuiz.push(qIdx);
+  if (ok) wrongQuiz = wrongQuiz.filter(x => x !== qIdx);
+  localStorage.setItem('sm_wrong_quiz', JSON.stringify(wrongQuiz));
+  updateScore(document.querySelectorAll('.quiz-card').length);
+}
+
+function updateScore(total) {
+  const vals = Object.values(answered);
+  const oks = vals.filter(Boolean).length;
+  document.getElementById('quizScore').textContent = `Respondidas: ${vals.length}/${total} | Correctas: ${oks} (${vals.length ? Math.round((oks/vals.length)*100) : 0}%)`;
+}
+
+function renderAudios() {
+  document.getElementById('audioGrid').innerHTML = audios.map(a => `
+    <div class="box">
+      <h3>${a.t}</h3>
+      <p style="font-size:.88rem; color:var(--muted); margin:.2rem 0 .6rem;">${a.d}</p>
+      <audio controls preload="none" src="${a.f}"></audio>
+    </div>
+  `).join('');
+}
+
+function filterGlossary() {
+  const q = document.getElementById('searchGloss').value.toLowerCase();
+  const rows = glossary.filter(g => (g[0] + ' ' + g[1] + ' ' + g[2]).toLowerCase().includes(q));
+  document.getElementById('glossaryList').innerHTML = rows.map(g => `
+    <div class="glossary-item">
+      <strong>${g[0]}</strong><span class="badge">${g[2]}</span>
+      <div style="margin-top:.25rem; color:#cbd5e1;">${g[1]}</div>
+    </div>
+  `).join('');
+}
+
+resetFC();
+renderQuiz(false);
+renderAudios();
+filterGlossary();
+</script>
+</body>
+</html>
