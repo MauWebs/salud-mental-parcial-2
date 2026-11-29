@@ -9,12 +9,13 @@ Respaldo de progreso (2026-11-29). Si la sesión se corta, retomar desde "Pendie
   Home con 4 cards (Audios, Resúmenes, Multiple Choice, Repaso rápido), back button Polaris, header negro.
 - `vercel.json` con rewrite SPA y cache de audios/fuentes.
 
-## Pendiente (en orden)
-1. `npm install`
-2. `npm run build` sin errores (verificar `dist/Audios_Explicados/` y `dist/fonts/`).
-3. `npm run preview` y revisar visualmente (botones Polaris vs Tailwind preflight).
-4. `git add -A; git commit -m "feat: react polaris study app"; git push origin main`
-5. Vercel: https://vercel.com/mauwebs-projects → Add New → Project → Import `MauWebs/salud-mental-parcial-2`
+- `npm install` OK (`.npmrc` con `legacy-peer-deps=true`: Polaris 13 pide React 18, igual que en Propiendo).
+- `npm run build` OK (tsc + vite, 9 audios y fuente copiados a `dist/`).
+- Push a `main` hecho (commit `30d9138`).
+
+## Pendiente
+1. Revisión visual en el celu tras el deploy (botones Polaris vs preflight de Tailwind).
+2. Vercel (la CLI no tiene sesión iniciada, hay que hacerlo desde el dashboard): https://vercel.com/mauwebs-projects → Add New → Project → Import `MauWebs/salud-mental-parcial-2`
    - Framework: Vite · Root: `./` · Build: `npm run build` · Output: `dist`
    - Deploy y anotar la URL `.vercel.app` aquí.
 
